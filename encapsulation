@@ -1,0 +1,111 @@
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        Ogrenci ogrenci = new Ogrenci();
+        ogrenci.Isim = "Ayse";
+        ogrenci.Soyisim = "Yilmaz";
+        ogrenci.OgrenciNo = 293;
+        ogrenci.Sinif = 3;
+        ogrenci.OgrenciBilgileriniGetir();
+
+        ogrenci.SinifAtlat();   // 1 sınıf artırır
+        ogrenci.OgrenciBilgileriniGetir();
+
+        ogrenci.SinifAtlat(2); // 2 sınıf birden artırır
+        ogrenci.OgrenciBilgileriniGetir();
+
+        ogrenci.SinifDusur();  // 1 sınıf düşürür
+        ogrenci.OgrenciBilgileriniGetir();
+
+        Ogrenci ogrenci1 = new Ogrenci("Deniz", "Arda", 256, 1);
+        ogrenci1.OgrenciBilgileriniGetir();
+    }
+}
+
+class Ogrenci
+{
+    private string isim;
+    private string soyisim;
+    private int ogrenciNo;
+    private int sinif;
+
+    public Ogrenci() { }
+
+    public Ogrenci(string isim, string soyisim, int ogrenciNo, int sinif)
+    {
+        Isim = isim;
+        Soyisim = soyisim;
+        OgrenciNo = ogrenciNo;
+        Sinif = sinif;
+    }
+
+    public string Isim
+    {
+        get { return isim; }
+        set { isim = value; }
+    }
+
+    public string Soyisim
+    {
+        get => soyisim;
+        set => soyisim = value;
+    }
+
+    public int OgrenciNo
+    {
+        get => ogrenciNo;
+        set => ogrenciNo = value;
+    }
+
+    public int Sinif
+    {
+        get => sinif;
+        set
+        {
+            if (value < 1)
+                Console.WriteLine("Sınıf 1'den küçük olamaz!");
+            else
+                sinif = value;
+        }
+    }
+
+    public void OgrenciBilgileriniGetir()
+    {
+        Console.WriteLine("********** Öğrenci Bilgileri **********");
+        Console.WriteLine("İsim: " + Isim);
+        Console.WriteLine("Soyisim: " + Soyisim);
+        Console.WriteLine("Öğrenci No: " + OgrenciNo);
+        Console.WriteLine("Sınıf: " + Sinif);
+        Console.WriteLine();
+    }
+
+    // 1 sınıf artırır
+    public void SinifAtlat()
+    {
+        Sinif = Sinif + 1;
+    }
+
+    // İstenen kadar sınıf artırır
+    public void SinifAtlat(int kacSinif)
+    {
+        if (kacSinif <= 0)
+        {
+            Console.WriteLine("Artırma miktarı 0'dan büyük olmalıdır.");
+            return;
+        }
+
+        Sinif = Sinif + kacSinif;
+    }
+
+    // 1 sınıf düşürür
+    public void SinifDusur()
+    {
+        if (Sinif > 1)
+            Sinif = Sinif - 1;
+        else
+            Console.WriteLine("Öğrenci zaten en düşük sınıfta!");
+    }
+}
